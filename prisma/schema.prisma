@@ -1,0 +1,54 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Account {
+  userEmail String   @id @db.VarChar(255)
+  balance   Decimal  @default(0) @db.Decimal(18,8)
+  createdAt DateTime @default(now()) @db.Timestamp(6)
+  updatedAt DateTime @updatedAt @db.Timestamp(6)
+  deletedAt DateTime? @db.Timestamp(6)
+
+  // Relations
+  transactions Transaction[]
+
+  // Indexes
+  @@index([deletedAt])
+  @@index([createdAt])
+  @@index([balance])
+  @@map("accounts")
+}
+
+model Transaction {
+  id        String          @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  userEmail String          @db.VarChar(255)
+  amount    Decimal         @db.Decimal(18,8)
+  type      TransactionType
+  createdAt DateTime        @default(now()) @db.Timestamp(6)
+  deletedAt DateTime?       @db.Timestamp(6)
+
+  // Relations
+  account Account @relation(fields: [userEmail], references: [userEmail], onDelete: Cascade)
+
+  // Indexes
+  @@index([userEmail])
+  @@index([type])
+  @@index([createdAt])
+  @@index([deletedAt])
+  @@index([userEmail, type])
+  @@index([userEmail, createdAt])
+  @@map("transactions")
+}
+
+enum TransactionType {
+  send
+  receive
+}
