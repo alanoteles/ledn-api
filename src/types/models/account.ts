@@ -3,7 +3,7 @@ export interface Account {
     balance: number;
     createdAt: Date;
     updatedAt: Date;
-    deletedAt?: Date;
+    deletedAt?: Date | null;
 }
 
 export interface AccountWithTransactionCount extends Account {

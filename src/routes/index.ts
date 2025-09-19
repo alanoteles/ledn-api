@@ -8,8 +8,7 @@ import config from '../config/environment';
 
 // Route modules
 import healthRoutes from './health';
-// import accountRoutes from './accounts';     // Will be added in next phase
-// import transactionRoutes from './transactions'; // Will be added in next phase
+import accountRoutes from './accounts';
 
 const router = Router();
 
@@ -40,7 +39,7 @@ router.get(`/api/${config.apiVersion}`, (_req: Request, res: Response) => {
 });
 
 // API versioned routes
-// router.use(`/api/${config.apiVersion}/accounts`, accountRoutes);
-// router.use(`/api/${config.apiVersion}/transactions`, transactionRoutes);
+router.use(`/api/${config.apiVersion}/accounts`, accountRoutes);
+// router.use(`/api/${config.apiVersion}/transactions`, transactionRoutes); // Coming next
 
 export default router;
