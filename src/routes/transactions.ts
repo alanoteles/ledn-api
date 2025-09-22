@@ -1,7 +1,7 @@
 /**
  * Transaction routes
  */
-
+import { transactionRateLimit, transferRateLimit } from '../utils/rateLimiter';
 import { Router } from 'express';
 import { TransactionController } from '../controllers/TransactionController';
 import { prisma } from '../config/database';
@@ -153,6 +153,7 @@ router.get(
  */
 router.post(
     '/',
+    transactionRateLimit,
     validateCreateTransaction,
     (req, res, next) => transactionController.createTransaction(req, res, next)
 );
@@ -253,6 +254,7 @@ router.delete(
  */
 router.post(
     '/transfers',
+    transferRateLimit,
     validateTransfer,
     (req, res, next) => transactionController.transfer(req, res, next)
 );

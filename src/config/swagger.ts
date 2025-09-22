@@ -448,7 +448,7 @@ const options: swaggerJsdoc.Options = {
                         type: 'string',
                         format: 'date-time'
                     },
-                    example: '2024-12-31T23:59:59.999Z'
+                    example: '2025-12-31T23:59:59.999Z'
                 }
             }
         }

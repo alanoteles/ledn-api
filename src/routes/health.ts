@@ -6,10 +6,10 @@ import { Router, Request, Response } from 'express';
 import { ApiResponse, HealthCheckResponse } from '../types/api';
 import databaseManager from '../config/database';
 import config from '../config/environment';
+import { performanceMonitor } from '../config/monitoring';
 
 const router = Router();
 
-// Basic health check - CORREÇÃO: usar '/' em vez de '/health'
 router.get('/', async (_req: Request, res: Response) => {
     try {
         // Check database connectivity
@@ -93,6 +93,41 @@ router.get('/ready', async (_req: Request, res: Response) => {
 // Live check (for Kubernetes liveness probe)
 router.get('/live', (_req: Request, res: Response) => {
     res.status(200).json({ status: 'alive' });
+});
+
+router.get('/metrics', (_req: Request, res: Response) => {
+    try {
+        const metrics = performanceMonitor.getMetrics();
+        const slowRequests = metrics.filter(m => m.responseTime > 2000);
+
+        const response: ApiResponse = {
+            success: true,
+            data: {
+                totalRequests: metrics.length,
+                averageResponseTime: Math.round(performanceMonitor.getAverageResponseTime()),
+                slowRequestsCount: slowRequests.length,
+                recentRequests: metrics.slice(-5).map(m => ({
+                    endpoint: m.endpoint,
+                    method: m.method,
+                    responseTime: m.responseTime,
+                    statusCode: m.statusCode,
+                    timestamp: m.timestamp
+                })),
+                performance: {
+                    fastest: metrics.length > 0 ? Math.min(...metrics.map(m => m.responseTime)) : 0,
+                    slowest: metrics.length > 0 ? Math.max(...metrics.map(m => m.responseTime)) : 0,
+                }
+            },
+        };
+
+        res.status(200).json(response);
+    } catch (error) {
+        const response: ApiResponse = {
+            success: false,
+            error: 'Failed to retrieve metrics',
+        };
+        res.status(500).json(response);
+    }
 });
 
 export default router;

@@ -6,7 +6,9 @@ import express, { Application } from 'express';
 import cors from 'cors';
 import helmet from 'helmet';
 import morgan from 'morgan';
-import compression from 'compression';
+import { generalRateLimit } from './utils/rateLimiter';
+import { compressionMiddleware } from './middleware/compression';
+import { performanceMiddleware } from './config/monitoring';
 
 // Configuration
 import config from './config/environment';
@@ -20,6 +22,10 @@ import { notFoundHandler } from './middleware/notFound';
 // Create Express application
 const app: Application = express();
 
+app.use(compressionMiddleware);
+app.use(performanceMiddleware);
+app.use(generalRateLimit);
+
 // Security middleware
 app.use(helmet());
 app.use(cors({
@@ -28,7 +34,7 @@ app.use(cors({
 }));
 
 // Performance middleware
-app.use(compression());
+// app.use(compression());
 
 // Logging middleware
 app.use(morgan(morganFormat, { stream: morganStream }));
