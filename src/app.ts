@@ -1,7 +1,7 @@
 /**
  * Express application configuration
  */
-
+import { setupSwagger } from './config/swagger';
 import express, { Application } from 'express';
 import cors from 'cors';
 import helmet from 'helmet';
@@ -36,6 +36,8 @@ app.use(morgan(morganFormat, { stream: morganStream }));
 // Body parsing middleware
 app.use(express.json({ limit: '10mb' }));
 app.use(express.urlencoded({ extended: true }));
+
+setupSwagger(app);
 
 // Routes
 app.use('/', routes);
