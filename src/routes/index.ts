@@ -1,45 +1,41 @@
-/**
- * Main router - combines all route modules
- */
-
-import { Router, Request, Response } from 'express';
-import { ApiResponse } from '../types/api';
-import config from '../config/environment';
-
-// Route modules
+// src/routes/index.ts
+import { Router } from 'express';
+import { config } from '../config';
 import healthRoutes from './health';
 import accountRoutes from './accounts';
+import transactionRoutes from './transactions';
 
 const router = Router();
+console.log('Loading routes...');
 
-// Health routes (no versioning needed)
-router.use('/', healthRoutes);
+router.get('/test', (_req, res) => {
+    res.json({ message: 'Test route works' });
+});
 
-// API info endpoint
-router.get(`/api/${config.apiVersion}`, (_req: Request, res: Response) => {
-    const response: ApiResponse = {
+// API version info
+router.get(`/api/${config.apiVersion}`, (_req, res) => {
+    res.json({
         success: true,
-        message: 'Ledn Backend Challenge API',
+        message: `Ledn Backend Challenge API`,
         data: {
             version: config.apiVersion,
             timestamp: new Date().toISOString(),
             endpoints: {
-                health: '/health',
                 accounts: `/api/${config.apiVersion}/accounts`,
                 transactions: `/api/${config.apiVersion}/transactions`,
                 transfers: `/api/${config.apiVersion}/transfers`,
-            },
-            documentation: {
-                swagger: `/api/${config.apiVersion}/docs`,
-                postman: `/api/${config.apiVersion}/postman`,
+                health: '/health',
             },
         },
-    };
-    res.status(200).json(response);
+    });
 });
 
-// API versioned routes
+// Versioned API routes
 router.use(`/api/${config.apiVersion}/accounts`, accountRoutes);
-// router.use(`/api/${config.apiVersion}/transactions`, transactionRoutes); // Coming next
+router.use(`/api/${config.apiVersion}/transactions`, transactionRoutes);
+
+// Health routes (no versioning)
+router.use('/health', healthRoutes);
+router.use('/', healthRoutes);
 
 export default router;

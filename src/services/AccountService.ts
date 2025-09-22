@@ -52,13 +52,18 @@ export class AccountService implements IAccountService {
 
         const { accounts, total } = await this.accountRepository.findAll({ page, limit });
 
+        const totalPages =  Math.ceil(total / limit)
+
         return {
+            success: true,
             data: accounts,
             pagination: {
                 page,
                 limit,
                 total,
-                totalPages: Math.ceil(total / limit),
+                totalPages: totalPages,
+                hasNext: page < totalPages,
+                hasPrev: page > 1,
             },
         };
     }

@@ -12,12 +12,16 @@ export interface ApiResponse<T = unknown> {
 
 // Paginated response
 export interface PaginatedResponse<T> {
+    success: true;
     data: T[];
     pagination: {
         page: number;
         limit: number;
         total: number;
         totalPages: number;
+        hasNext: Boolean;
+        hasPrev: Boolean;
+
     };
 }
 

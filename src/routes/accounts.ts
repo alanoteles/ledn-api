@@ -4,16 +4,20 @@
 
 import { Router } from 'express';
 import { AccountController } from '../controllers/AccountController';
+import { TransactionController } from '../controllers/TransactionController';
 import { prisma } from '../config/database';
 import {
     validateCreateAccount,
     validateUpdateAccount,
     validateAccountParams,
-    validatePagination
+    validatePagination,
+    validateAccountTransactionQuery,
+    validateDepositWithdraw
 } from '../middleware/validation';
 
 const router = Router();
 const accountController = new AccountController(prisma);
+const transactionController = new TransactionController(prisma);
 
 /**
  * @route GET /api/v1/accounts
@@ -99,6 +103,50 @@ router.head(
     '/:userEmail',
     validateAccountParams,
     (req, res, next) => accountController.checkAccountExists(req as any, res, next)
+);
+
+// Account-specific transaction routes (Phase 3 additions)
+
+/**
+ * @route GET /api/v1/accounts/:userEmail/transactions
+ * @desc Get all transactions for a specific account
+ * @access Public
+ * @param userEmail - Account email
+ * @query page, limit, type, startDate, endDate
+ */
+router.get(
+    '/:userEmail/transactions',
+    validateAccountParams,
+    validateAccountTransactionQuery,
+    (req, res, next) => transactionController.getAccountTransactions(req as any, res, next)
+);
+
+/**
+ * @route POST /api/v1/accounts/:userEmail/deposit
+ * @desc Deposit money into an account
+ * @access Public
+ * @param userEmail - Account email
+ * @body amount
+ */
+router.post(
+    '/:userEmail/deposit',
+    validateAccountParams,
+    validateDepositWithdraw,
+    (req, res, next) => transactionController.deposit(req as any, res, next)
+);
+
+/**
+ * @route POST /api/v1/accounts/:userEmail/withdraw
+ * @desc Withdraw money from an account
+ * @access Public
+ * @param userEmail - Account email
+ * @body amount
+ */
+router.post(
+    '/:userEmail/withdraw',
+    validateAccountParams,
+    validateDepositWithdraw,
+    (req, res, next) => transactionController.withdraw(req as any, res, next)
 );
 
 export default router;

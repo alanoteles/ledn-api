@@ -9,8 +9,8 @@ import config from '../config/environment';
 
 const router = Router();
 
-// Basic health check
-router.get('/health', async (_req: Request, res: Response) => {
+// Basic health check - CORREÇÃO: usar '/' em vez de '/health'
+router.get('/', async (_req: Request, res: Response) => {
     try {
         // Check database connectivity
         const isDatabaseHealthy = await databaseManager.healthCheck();
@@ -43,8 +43,8 @@ router.get('/health', async (_req: Request, res: Response) => {
     }
 });
 
-// Detailed health check
-router.get('/health/detailed', async (_req: Request, res: Response) => {
+// Detailed health check - CORREÇÃO: usar '/detailed' em vez de '/health/detailed'
+router.get('/detailed', async (_req: Request, res: Response) => {
     try {
         const isDatabaseHealthy = await databaseManager.healthCheck();
 

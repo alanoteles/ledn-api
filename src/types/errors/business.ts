@@ -4,7 +4,7 @@ export class InsufficientFundsError extends AppError {
     constructor(currentBalance: number, attemptedAmount: number) {
         super(
             `Insufficient funds: current balance ${currentBalance}, attempted ${attemptedAmount}`,
-            400
+            409
         );
     }
 }

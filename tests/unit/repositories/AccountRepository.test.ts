@@ -3,7 +3,7 @@
  */
 
 import { AccountRepository } from '../../../src/repositories/AccountRepository';
-import { prisma } from '../../setup';
+import { prisma } from '../../../src/config';
 
 describe('AccountRepository', () => {
     let accountRepository: AccountRepository;

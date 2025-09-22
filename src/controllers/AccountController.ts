@@ -9,6 +9,8 @@ import { CreateAccountRequest, PaginationQuery } from '../types/api/requests';
 import { ApiResponse, PaginatedResponse } from '../types/api/responses';
 import { IAccountService, AccountService } from '../services/AccountService';
 import logger from '../utils/logger';
+import {NotFoundError} from "../types";
+import {TransactionService} from "../services/TransactionService";
 
 export interface AccountParamsRequest extends Request {
     params: {
@@ -27,12 +29,14 @@ export interface UpdateAccountRequestBody extends Request {
 
 export class AccountController {
     private accountService: IAccountService;
+    private transactionService: TransactionService;
 
     constructor(
         prisma: PrismaClient,
         accountService?: IAccountService
     ) {
         this.accountService = accountService || new AccountService(prisma);
+        this.transactionService = new TransactionService(prisma);
     }
 
     /**
@@ -91,10 +95,22 @@ export class AccountController {
             });
 
             const account = await this.accountService.getAccount(userEmail);
+            if (!account) {
+                throw new NotFoundError(`Account with email ${userEmail} not found`);
+            }
+
+            // Calcular balance atual baseado nas transações
+            const currentBalance = await this.transactionService.getAccountBalance(userEmail);
+
+            // Retornar account com balance atualizado
+            const accountWithCurrentBalance = {
+                ...account,
+                balance: currentBalance
+            };
 
             const response: ApiResponse<Account> = {
                 success: true,
-                data: account,
+                data: accountWithCurrentBalance,
                 message: 'Account retrieved successfully'
             };
 

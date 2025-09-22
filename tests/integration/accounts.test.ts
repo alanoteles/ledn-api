@@ -4,7 +4,7 @@
 
 import request from 'supertest';
 import app from '../../src/app';
-import { prisma } from '../setup';
+import { prisma } from '../../src/config';
 
 describe('Account API Integration', () => {
     describe('POST /api/v1/accounts', () => {

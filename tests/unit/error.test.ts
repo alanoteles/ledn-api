@@ -71,7 +71,7 @@ describe('Error Classes', () => {
             const error = new InsufficientFundsError(50.25, 100.75);
 
             expect(error.message).toBe('Insufficient funds: current balance 50.25, attempted 100.75');
-            expect(error.statusCode).toBe(400);
+            expect(error.statusCode).toBe(409);
             expect(error instanceof AppError).toBe(true);
         });
 
