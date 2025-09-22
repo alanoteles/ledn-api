@@ -9,6 +9,8 @@ import morgan from 'morgan';
 import { generalRateLimit } from './utils/rateLimiter';
 import { compressionMiddleware } from './middleware/compression';
 import { performanceMiddleware } from './config/monitoring';
+import { businessMetricsMiddleware, errorMetricsMiddleware } from './middleware/metricsMiddleware';
+import metricsRoutes from './routes/metrics';
 
 // Configuration
 import config from './config/environment';
@@ -45,11 +47,15 @@ app.use(express.urlencoded({ extended: true }));
 
 setupSwagger(app);
 
+app.use(businessMetricsMiddleware);
+
 // Routes
 app.use('/', routes);
+app.use('/api/v1/metrics', metricsRoutes);
 
 // Error handling middleware (must be last)
 app.use(notFoundHandler);
 app.use(errorHandler);
+app.use(errorMetricsMiddleware);
 
 export default app;
