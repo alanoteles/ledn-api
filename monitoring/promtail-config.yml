@@ -6,7 +6,7 @@ positions:
   filename: /tmp/positions.yaml
 
 clients:
-  - url: http://loki:3100/loki/api/v1/push
+  - url: http://172.19.0.10:3100/loki/api/v1/push
 
 scrape_configs:
   # Application logs (Winston)
@@ -17,7 +17,7 @@ scrape_configs:
         labels:
           job: ledn-api
           service: api
-          environment: development
+       #  environment: development
           __path__: /var/log/app/*.log
 
     pipeline_stages:

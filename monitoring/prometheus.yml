@@ -22,7 +22,7 @@ scrape_configs:
   # Your Ledn API - Custom metrics
   - job_name: "ledn-api"
     static_configs:
-      - targets: ["host.docker.internal:3000"]  # Your API running on host
+      - targets: ["172.19.0.9:3001"]  # Your API running on host
     scrape_interval: 10s
     metrics_path: '/api/v1/metrics/prometheus'  # We'll create this endpoint
     scrape_timeout: 5s

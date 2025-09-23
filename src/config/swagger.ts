@@ -26,7 +26,7 @@ const options: swaggerJsdoc.Options = {
                 description: 'Development server'
             },
             {
-                url: 'https://ledn.alanoteles.com',
+                url: 'https://ledn-api.alanoteles.com',
                 description: 'Production server'
             }
         ],
@@ -454,8 +454,10 @@ const options: swaggerJsdoc.Options = {
         }
     },
     apis: [
-        './src/routes/*.ts',
-        './src/controllers/*.ts'
+	'./src/routes/*.ts',
+        './dist/routes/*.js',
+        '/app/dist/routes/*.ts',
+        '/app/dist/controllers/*.ts'
     ]
 };
 

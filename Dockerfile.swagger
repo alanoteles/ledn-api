@@ -1,0 +1,10 @@
+FROM swaggerapi/swagger-ui:latest
+
+# Copiar documentação
+COPY swagger/swagger.json /usr/share/nginx/html/swagger.json
+
+# Configurar URL da API
+ENV SWAGGER_JSON=/swagger.json
+ENV BASE_URL=/docs
+
+EXPOSE 8080

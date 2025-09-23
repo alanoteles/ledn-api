@@ -31,7 +31,11 @@
     "setup:test": "npm run docker:up && sleep 5 && npm run db:migrate && npm run db:seed:test",
     "clean": "rm -rf dist node_modules",
     "typecheck": "tsc --noEmit",
-    "validate": "npm run typecheck && npm run lint && npm run test"
+    "validate": "npm run typecheck && npm run lint && npm run test",
+    "start:migrate": "npx prisma migrate deploy && npm run start",
+    "start:production": "NODE_ENV=production node dist/server.js",
+    "docker:build": "docker build -f Dockerfile.prod -t ledn-api:latest .",
+    "docker:run": "docker run -p 3000:3000 --env-file .env ledn-api:latest"
   },
   "repository": {
     "type": "git",
