@@ -1,0 +1,112 @@
+{
+  "dashboard": {
+    "id": null,
+    "title": "Ledn API Dashboard",
+    "tags": ["ledn", "api", "nodejs"],
+    "style": "dark",
+    "timezone": "browser",
+    "panels": [
+      {
+        "id": 1,
+        "title": "Business Metrics",
+        "type": "stat",
+        "targets": [
+          {
+            "expr": "accounts_created_total",
+            "legendFormat": "Accounts Created"
+          },
+          {
+            "expr": "transactions_processed_total",
+            "legendFormat": "Transactions"
+          },
+          {
+            "expr": "transfers_completed_total",
+            "legendFormat": "Transfers"
+          }
+        ],
+        "gridPos": {"h": 8, "w": 12, "x": 0, "y": 0}
+      },
+      {
+        "id": 2,
+        "title": "Response Time",
+        "type": "graph",
+        "targets": [
+          {
+            "expr": "avg_response_time_ms",
+            "legendFormat": "Avg Response Time"
+          }
+        ],
+        "yAxes": [
+          {
+            "label": "milliseconds",
+            "min": 0
+          }
+        ],
+        "gridPos": {"h": 8, "w": 12, "x": 12, "y": 0}
+      },
+      {
+        "id": 3,
+        "title": "Error Rate",
+        "type": "singlestat",
+        "targets": [
+          {
+            "expr": "error_rate_percentage",
+            "legendFormat": "Error Rate %"
+          }
+        ],
+        "gridPos": {"h": 6, "w": 6, "x": 0, "y": 8}
+      },
+      {
+        "id": 4,
+        "title": "Total Requests",
+        "type": "singlestat",
+        "targets": [
+          {
+            "expr": "total_requests",
+            "legendFormat": "Total Requests"
+          }
+        ],
+        "gridPos": {"h": 6, "w": 6, "x": 6, "y": 8}
+      },
+      {
+        "id": 5,
+        "title": "Memory Usage",
+        "type": "graph",
+        "targets": [
+          {
+            "expr": "nodejs_heap_size_used_bytes / 1024 / 1024",
+            "legendFormat": "Heap Used (MB)"
+          },
+          {
+            "expr": "nodejs_heap_size_total_bytes / 1024 / 1024",
+            "legendFormat": "Heap Total (MB)"
+          }
+        ],
+        "yAxes": [
+          {
+            "label": "MB",
+            "min": 0
+          }
+        ],
+        "gridPos": {"h": 6, "w": 12, "x": 12, "y": 8}
+      },
+      {
+        "id": 6,
+        "title": "System Uptime",
+        "type": "singlestat",
+        "targets": [
+          {
+            "expr": "system_uptime_seconds / 3600",
+            "legendFormat": "Uptime (hours)"
+          }
+        ],
+        "gridPos": {"h": 4, "w": 8, "x": 0, "y": 14}
+      }
+    ],
+    "time": {
+      "from": "now-1h",
+      "to": "now"
+    },
+    "refresh": "30s"
+  }
+}

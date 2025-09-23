@@ -10,7 +10,8 @@ import { generalRateLimit } from './utils/rateLimiter';
 import { compressionMiddleware } from './middleware/compression';
 import { performanceMiddleware } from './config/monitoring';
 import { businessMetricsMiddleware, errorMetricsMiddleware } from './middleware/metricsMiddleware';
-import metricsRoutes from './routes/metrics';
+// import metricsRoutes from './routes/metrics';
+import prometheusRoutes from './routes/prometheus';
 
 // Configuration
 import config from './config/environment';
@@ -51,7 +52,7 @@ app.use(businessMetricsMiddleware);
 
 // Routes
 app.use('/', routes);
-app.use('/api/v1/metrics', metricsRoutes);
+app.use('/api/v1/metrics', prometheusRoutes);
 
 // Error handling middleware (must be last)
 app.use(notFoundHandler);

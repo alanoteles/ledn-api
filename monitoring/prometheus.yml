@@ -1,0 +1,28 @@
+# monitoring/prometheus.yml
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+
+rule_files:
+# - "first_rules.yml"
+# - "second_rules.yml"
+
+scrape_configs:
+  # The job name is added as a label `job=<job_name>` to any timeseries scraped from this config.
+  - job_name: "prometheus"
+    static_configs:
+      - targets: ["localhost:9090"]
+
+  # Node Exporter - System metrics
+  - job_name: "node-exporter"
+    static_configs:
+      - targets: ["node-exporter:9100"]
+    scrape_interval: 5s
+
+  # Your Ledn API - Custom metrics
+  - job_name: "ledn-api"
+    static_configs:
+      - targets: ["host.docker.internal:3000"]  # Your API running on host
+    scrape_interval: 10s
+    metrics_path: '/api/v1/metrics/prometheus'  # We'll create this endpoint
+    scrape_timeout: 5s

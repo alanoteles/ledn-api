@@ -1,0 +1,65 @@
+server:
+  http_listen_port: 9080
+  grpc_listen_port: 0
+
+positions:
+  filename: /tmp/positions.yaml
+
+clients:
+  - url: http://loki:3100/loki/api/v1/push
+
+scrape_configs:
+  # Application logs (Winston)
+  - job_name: ledn-api-logs
+    static_configs:
+      - targets:
+          - localhost
+        labels:
+          job: ledn-api
+          service: api
+          environment: development
+          __path__: /var/log/app/*.log
+
+    pipeline_stages:
+      # Parse JSON logs from Winston
+      - json:
+          expressions:
+            timestamp: timestamp
+            level: level
+            message: message
+            service: service
+            meta: meta
+
+      # Convert log level to lowercase for consistency
+      - template:
+          source: level
+          template: '{{ ToLower .Value }}'
+
+      # Set timestamp
+      - timestamp:
+          source: timestamp
+          format: RFC3339
+
+      # Add labels based on log level
+      - labels:
+          level:
+          service:
+
+  # System logs (if needed)
+  - job_name: system-logs
+    static_configs:
+      - targets:
+          - localhost
+        labels:
+          job: system
+          __path__: /var/log/syslog
+
+    pipeline_stages:
+      - regex:
+          expression: '^(?P<timestamp>\S+\s+\d+\s+\d+:\d+:\d+)\s+(?P<hostname>\S+)\s+(?P<service>\S+):\s+(?P<message>.*)$'
+      - timestamp:
+          source: timestamp
+          format: 'Jan 02 15:04:05'
+      - labels:
+          hostname:
+          service:
